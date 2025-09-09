@@ -103,3 +103,4 @@ fi
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
 eval "$(starship init zsh)"
+export PATH="$HOME/bin:$PATH"
