@@ -1,7 +1,7 @@
 [user]
   name = "Sándor Lukácsi"
-  email = sandor-bendeguz.lukacsi@capgemini.com
-  signingkey = sandor-bendeguz.lukacsi@capgemini.com
+  email = sandor@lukacsi.org
+  signingkey = sandor@lukacsi.org
 [branch]
   autosetuprebase = always
 [merge]
