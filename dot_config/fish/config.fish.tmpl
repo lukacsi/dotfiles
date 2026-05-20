@@ -1,0 +1,32 @@
+# Managed by chezmoi. Edit at ~/.local/share/chezmoi/dot_config/fish/config.fish.tmpl
+
+# CachyOS fish defaults — only source on machines where the package is installed
+if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
+    source /usr/share/cachyos-fish-config/cachyos-config.fish
+end
+
+# overwrite greeting
+# potentially disabling fastfetch
+#function fish_greeting
+#    # smth smth
+#end
+
+# zoxide — directory jump; only if installed
+if command -q zoxide
+    zoxide init fish | source
+end
+
+if status is-interactive
+    # keychain — only if installed AND the homelab key is present
+    if command -q keychain; and test -f ~/.ssh/homelab
+        keychain --quiet ~/.ssh/homelab
+        if test -f ~/.keychain/(hostname)-fish
+            source ~/.keychain/(hostname)-fish
+        end
+    end
+end
+
+# peon-ping quick controls — define only on machines where the hook lives
+if test -f /home/oger/AI/.claude/hooks/peon-ping/peon.sh
+    function peon; bash /home/oger/AI/.claude/hooks/peon-ping/peon.sh $argv; end
+end

@@ -1,22 +1,2 @@
-# Per-host exclusions. chezmoi reads this at apply time and skips matching
-# entries. Templated so it branches on hostname.
 
-{{- /* Workstation has no DE — skip anything DE-specific even if we add it later */}}
-{{- if eq .chezmoi.hostname "workstation" }}
-.config/plasma*
-.config/hypr
-.config/kwin*
-.local/share/plasma*
-.local/share/kded*
-{{- end }}
 
-{{- /* Laptop runs Hyprland — skip Plasma configs if any are tracked */}}
-{{- if eq .chezmoi.hostname "laptop" }}
-.config/plasma*
-.local/share/plasma*
-{{- end }}
-
-{{- /* Desktop runs Plasma — skip Hyprland configs */}}
-{{- if eq .chezmoi.hostname "desktop" }}
-.config/hypr
-{{- end }}

@@ -1,33 +1,4 @@
-# Replaces git submodules from the prior stow-based ~/dotfiles setup.
-# chezmoi clones these at apply time. Refresh weekly — manual git pull
-# in the cloned dir works too if you want a specific version.
+# chezmoi clones these at apply time. Refresh weekly.
+# Fish currently has no third-party plugins to clone — keeping the file
+# in place for when that changes (fisher/omf/etc.).
 
-[".oh-my-zsh"]
-    type = "git-repo"
-    url = "https://github.com/ohmyzsh/ohmyzsh.git"
-    refreshPeriod = "168h"
-
-[".zsh_custom/plugins/zsh-autosuggestions"]
-    type = "git-repo"
-    url = "https://github.com/zsh-users/zsh-autosuggestions"
-    refreshPeriod = "168h"
-
-[".zsh_custom/plugins/zsh-completions"]
-    type = "git-repo"
-    url = "https://github.com/zsh-users/zsh-completions.git"
-    refreshPeriod = "168h"
-
-[".zsh_custom/plugins/zsh-eza"]
-    type = "git-repo"
-    url = "https://github.com/z-shell/zsh-eza.git"
-    refreshPeriod = "168h"
-
-[".zsh_custom/plugins/zsh-fzf-history-search"]
-    type = "git-repo"
-    url = "https://github.com/joshskidmore/zsh-fzf-history-search"
-    refreshPeriod = "168h"
-
-[".zsh_custom/plugins/zsh-syntax-highlighting"]
-    type = "git-repo"
-    url = "https://github.com/zsh-users/zsh-syntax-highlighting"
-    refreshPeriod = "168h"
